@@ -1,0 +1,9 @@
+AV="https://cdn.discordapp.com/avatars/1517187627130818744/bdb17bf05be2d37eeb8d704f18efc55c.png?size=256"
+curl -sL "$AV" -o /tmp/avatar.png
+B64=$(base64 < /tmp/avatar.png | tr -d '\n')
+cat > favicon.svg <<EOF
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs><clipPath id="r"><circle cx="32" cy="32" r="32"/></clipPath></defs>
+  <image href="data:image/png;base64,${B64}" width="64" height="64" clip-path="url(#r)" preserveAspectRatio="xMidYMid slice"/>
+</svg>
+EOF
