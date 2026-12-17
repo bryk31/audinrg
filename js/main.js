@@ -2,8 +2,6 @@
    audinrg — about me
    - canvas stars (twinkle) + snow (falling)
    - pointer parallax on the forest layers
-   - local view counter
-   - dismissible bottom pill
    ============================================================ */
 
 (() => {
@@ -147,68 +145,6 @@
       targetX = 0;
       targetY = 0;
       if (!raf) raf = requestAnimationFrame(apply);
-    });
-  }
-
-  /* ---------------- View counter ---------------- */
-
-  const viewsEl = document.getElementById('views');
-  const BASE_VIEWS = 120; // demo seed so it looks alive — set to 0 for a true count
-  const STORAGE_KEY = 'audinrg:views';
-
-  if (viewsEl) {
-    let views = BASE_VIEWS;
-
-    try {
-      const stored = parseInt(localStorage.getItem(STORAGE_KEY) || '0', 10) || 0;
-      views = Math.max(stored, BASE_VIEWS) + 1;
-      localStorage.setItem(STORAGE_KEY, String(views));
-    } catch {
-      views = BASE_VIEWS + 1;
-    }
-
-    if (reduceMotion) {
-      viewsEl.textContent = String(views);
-    } else {
-      const duration = 1100;
-      const start = performance.now();
-      const step = (now) => {
-        const p = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - p, 3);
-        viewsEl.textContent = String(Math.round(views * eased));
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
-    }
-  }
-
-  /* ---------------- Avatar fallback ---------------- */
-
-  const avatarImg = document.querySelector('.avatar__img');
-  if (avatarImg) {
-    const markFallback = () => {
-      const wrap = avatarImg.closest('.avatar');
-      if (wrap) wrap.classList.add('avatar--fallback');
-    };
-    avatarImg.addEventListener('error', markFallback);
-    if (avatarImg.complete && avatarImg.naturalWidth === 0) markFallback();
-  }
-
-  /* ---------------- Bottom pill ---------------- */
-
-  const promo = document.getElementById('promo');
-  const promoClose = document.getElementById('promo-close');
-
-  if (promo && promoClose) {
-    try {
-      if (sessionStorage.getItem('audinrg:promo') === 'closed') {
-        promo.classList.add('is-hidden');
-      }
-    } catch {}
-
-    promoClose.addEventListener('click', () => {
-      promo.classList.add('is-hidden');
-      try { sessionStorage.setItem('audinrg:promo', 'closed'); } catch {}
     });
   }
 })();
